@@ -91,7 +91,7 @@ if (!rm) { const sp = $('.spots'), ns = $('.notch svg'), wl = $('.warli'), near 
   nav.innerHTML = L.map(([h, t]) => `<a href="#${h}" aria-label="${t}"><i></i></a>`).join('') + '<div class="wp" aria-hidden="true"><div class="wt"><div class="wc"></div><div class="wn"></div></div></div>';
   const as = $$('a', nav), ss = L.map(([h]) => $('#' + h)), secs = $$('main>section'), form = $('#brief'), fl = $('.float'), hl = $('#hall');
   // Each dot takes its colour from whatever is behind it
-  const tone = (s, y) => { const dark = root.dataset.theme == 'dark'; switch (s?.id) { case 'hall': return '#fff'; case 'outside': return s.dataset.t > .97 ? '#fff' : ''; case 'contact': { const f = box(form); return f.top < y && f.bottom > y ? '' : '#fff'; } case 'try': return dark ? '' : '#33101c'; case 'about': return 'var(--dkt)'; case 'clients': return '#22191a'; default: return ''; } };
+  const tone = (s, y) => { const dark = root.dataset.theme == 'dark'; switch (s?.id) { case 'hall': return '#fff'; case 'outside': return s.dataset.t > .97 ? '#fff' : ''; case 'contact': { const f = box(form); return f.top < y && f.bottom > y ? '' : '#fff'; } case 'try': return dark ? '' : '#33101c'; case 'about': return 'var(--dkt)'; case 'clients': return dark ? '' : '#22191a'; default: return ''; } };
   const hero = $('.hero'), tones = []; let dots = [], mid = [], here = -1; const spread = () => { dots = as.map(a => { const r = a.getBoundingClientRect(); return r.top + r.height / 2; }); mid = as.map(a => a.offsetTop + a.offsetHeight / 2); ask(); }; spread(); addEventListener('resize', spread);
   onFrame.push(() => {
     const m = VH / 2, q = box(hl), y = VH - 70; fl.classList.toggle('lt', q.top < y && q.bottom > y); if (VW < 1000) return; let n = 0;
@@ -148,7 +148,7 @@ if (!rm) { const sp = $('.spots'), ns = $('.notch svg'), wl = $('.warli'), near 
 $('.dock .wa').lastChild.textContent = 'Chat with us';
 $$('.soc [aria-label]').forEach(e => { const t = { Instagram: 'Follow us on Instagram', Email: 'Mail us', WhatsApp: 'Reach us on WhatsApp' }[e.ariaLabel]; if (t) e.dataset.tip = t; });
 onTheme.push(t => $$('.soc .tt').forEach(b => b.dataset.tip = t == 'dark' ? 'Switch to light' : 'Switch to dark'));
-onTheme.push(t => $('meta[name=theme-color]').content = t == 'dark' ? '#0b2c31' : '#efe2c8');
+onTheme.push(t => $('meta[name=theme-color]').content = t == 'dark' ? '#0b0b0c' : '#efe2c8');
 // Painted backgrounds further down wait until the first screen is done, or until you get near them
 { const far = $$('.far'), now = () => far.forEach(e => e.classList.remove('far')), io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('far'); io.unobserve(e.target); } }), { rootMargin: '900px 0px' }); far.forEach(e => io.observe(e));
   const idle = () => (window.requestIdleCallback || setTimeout)(now, { timeout: 2500 }); document.readyState == 'complete' ? idle() : addEventListener('load', idle); }
